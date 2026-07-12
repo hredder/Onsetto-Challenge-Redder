@@ -1,7 +1,7 @@
 import requests
-import base64
+import time
 
-class OnsettoClient:
+class APIClient:
 
     ############# PRIVATE METHODS #####################
 
@@ -10,14 +10,15 @@ class OnsettoClient:
 
         #Set the base url
         self.base_url = "https://zvyhufnwclhcvmgtqxwp.supabase.co/functions/v1/api-v1"
-        self.verification_code = 1234
+        self.mfa_code = 1234
 
         #Get the mfa token and verify with the server to get bearer token
         mfa_token = self._get_mfa_token(email, password)
-        self.bearer_token = self._verify(mfa_token, self.verification_code)
+        self._verify(mfa_token, self.mfa_code)
         print(self.bearer_token)
+        print(self.refresh_token)
 
-    #Get an authentication token for the client
+    #Get an authentication token for the client. Additionally, get refresh token & set client's token expiration time
     #POST: /auth/token
     def _get_mfa_token(self, email: str, password: str):
 
@@ -30,7 +31,7 @@ class OnsettoClient:
         json_auth_token = self._handle_response(response)
 
         if json_auth_token and json_auth_token['mfa_required']:
-            return json_auth_token["mfa_token"]
+            return json_auth_token['mfa_token']
     
     #POST: /auth/mfa/verify
     def _verify(self, mfa_token, mfa_code):
@@ -44,7 +45,9 @@ class OnsettoClient:
         json_access_token = self._handle_response(response)
 
         if json_access_token:
-            return json_access_token["access_token"]
+            self.bearer_token = json_access_token['access_token']
+            self.refresh_token = json_access_token['refresh_token']
+            self.exp_time = time.time() + json_access_token['expires_in']
 
     #Handle a response from the server and return JSON data
     def _handle_response(self, response: requests.Response):
@@ -57,6 +60,13 @@ class OnsettoClient:
             print ("Request failed:", e)
             return None
         return response.json()
+    
+    #Refresh the OAuth token if we have passed the expiration time
+    def _refresh_bearer_token(self):
+
+        #Give 10 second buffer to avoid issues with network delay issues when sending a request
+        if time.time() > self.exp_time - 10:
+            self._verify(self.refresh_token, self.mfa_code)
 
     ############# PRIVATE METHODS #####################
 
