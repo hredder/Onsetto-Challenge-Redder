@@ -21,14 +21,13 @@ def challenge_part_1():
 
         
         #Verify data
-        if bau.verify_saved_data(page):
+        if bau.verify_saved_data(page, routing_num=routing_num, account_num=account_num, card_num=card_number, exp_month=exp_month, exp_year=exp_year):
              print("Successfully verified data shows in \"Last Updated\" summary!")
         else:
              print("Failed to save data.")
 
         
         #Tear-Down the browser
-        page.pause()
         browser.close()
 
 #Part 2: Python API Client
@@ -67,12 +66,12 @@ if __name__ == "__main__":
     mfa_code = 1234
 
     #BANKING DETAILS
-    routing_num = "021000021"
+    routing_num = "021000031"
     account_num = "1234567890"
 
     #PAYMENT DETAILS
     cardholder_name = "Test User"
-    card_number = "4242424242424242"
+    card_number = "4242424242424241"
     exp_year = 2027
     exp_month = 12
     cvc = "123"
