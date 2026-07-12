@@ -10,19 +10,23 @@ def challenge_part_1():
         browser = p.chromium.launch(channel="msedge", headless=False)
         page = browser.new_page()
 
-        #Fill the login information
-        bau.fill_login_form(page, email=email, pswd=pswd, mfa_code=mfa_code)
+        #Fill-in the login information
+        bau.auto_log_in(page, email=email, password=pswd, mfa_code=str(mfa_code))
 
+        
         #Fill banking details and payment method
-        bau.fill_banking_details(page, "12345", "5415515")
-        bau.fill_payment_method(page, "123", 12, 2027, "123")
+        bau.fill_banking_details(page, routing_num=routing_num, account_num=account_num)
+        bau.fill_payment_method(page, card_holder=cardholder_name, card_number=card_number, expire_month=exp_month,
+                                expire_year=exp_year, cvc=cvc)
 
+        
         #Verify data
         if bau.verify_saved_data(page):
              print("Successfully verified data shows in \"Last Updated\" summary!")
         else:
              print("Failed to save data.")
 
+        
         #Tear-Down the browser
         page.pause()
         browser.close()
@@ -74,7 +78,7 @@ if __name__ == "__main__":
     cvc = "123"
 
     #Uncomment below to run the first part
-    #challenge_part_1()
+    challenge_part_1()
 
     #Uncomment below to run the second part
-    challenge_part_2()
+    #challenge_part_2()
