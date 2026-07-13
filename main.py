@@ -44,8 +44,7 @@ def challenge_part_2():
         client = APIClient(email=email, password=pswd)
 
         #Update the banking details
-        for _ in range(60):
-            banking_info = client.update_banking(routing_number=routing_num, account_number=account_num)
+        banking_info = client.update_banking(routing_number=routing_num, account_number=account_num)
 
         if banking_info:
              rt_masked = banking_info["routing_masked"]
@@ -84,8 +83,9 @@ if __name__ == "__main__":
     exp_month = 12
     cvc = "123"
 
+    print("Running Henry Redder's Onsetto Challenge Submission")
     #Uncomment below to run the first part
-    challenge_part_1()
+    #challenge_part_1()
 
     #Uncomment below to run the second part
     #challenge_part_2()

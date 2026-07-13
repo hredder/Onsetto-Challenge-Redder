@@ -2,10 +2,15 @@
 
 ## How to install:
 
-## How to run:
+1. Pull this project from Github onto your local machine
+2. Install uv onto your local machine. See https://docs.astral.sh/uv/getting-started/installation/ for installation steps
+3. Run the command: "uv sync" in your command line
+4. Finally, use the command "uv run main.py" to run the main method
+
+## How to run the two parts:
 
 To run part 1 of this challenge, go to main.py and uncomment the challenge_part_1() function call in the main method, then run
-"python main.py" from the command line. The same applies for part 2, but with the challenge_part_2() function call.
+"uv run main.py" from the command line. The same applies for part 2, but with the challenge_part_2() function call.
 
 ## Approaches & Tradeoffs:
 
@@ -21,7 +26,8 @@ from being passed around. One of the bigger downsides of creating an api client 
 more of a hassle to set up mocks for testing. Although I did do testing on my own, I am very busy and have a limited time-frame to complete this challenge,
 which is why I avoided extensive (and probably useless) unit testing.
 
-
+Holistically, I used uv as a package manager and used git hooks to run linting with ruff pre-commit. This helps to stop the propagation of pesky bugs,
+but of course, adds extra complexity to the development process.
 
 Thanks for reading my README!
 Best,
