@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright, Page
+from playwright.sync_api import Page
 
 
 #Automate the sign-in process to the challenge site 
@@ -46,19 +46,15 @@ def fill_payment_method(page: Page, card_holder: str, card_number: str, expire_m
     page.locator("#card-exp-year").fill(str(expire_year))
     page.locator("#card-cvc").fill(str(cvc))
     
-    page.pause()
     #Save card details
     page.locator("#card-save").click()
 
-    page.pause()
 
 
 def verify_saved_data(page: Page, routing_num: str, account_num: str, card_num: str, exp_month: int, exp_year: int) -> bool:
     
     #Go to /app/account and submit banking details, payment method
     page.goto("https://challenge.onsetto.dev/app/account")
-
-    page.pause()
 
     banking_saved_info = page.locator("[data-testid=\"bank-saved-info\"] p:first-child").inner_html()
     payment_saved_info = page.locator("[data-testid=\"payment-saved-info\"] p:first-child").inner_html()

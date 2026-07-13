@@ -1,7 +1,14 @@
-import api_client
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#     "playwright>=1.61.0",
+#     "requests>=2.34.2",
+# ]
+# ///
+
 import browser_automation as bau
 from api_client import APIClient 
-from playwright.sync_api import sync_playwright, Page
+from playwright.sync_api import sync_playwright
 
 #Part 1: Browser Automation
 def challenge_part_1():
@@ -11,7 +18,7 @@ def challenge_part_1():
         page = browser.new_page()
 
         #Fill-in the login information
-        bau.auto_log_in(page, email=email, password=pswd, mfa_code=str(mfa_code))
+        bau.auto_log_in(page, email=email, password=pswd, mfa_code=mfa_code)
 
         
         #Fill banking details and payment method
@@ -37,7 +44,8 @@ def challenge_part_2():
         client = APIClient(email=email, password=pswd)
 
         #Update the banking details
-        banking_info = client.update_banking(routing_number=routing_num, account_number=account_num)
+        for _ in range(60):
+            banking_info = client.update_banking(routing_number=routing_num, account_number=account_num)
 
         if banking_info:
              rt_masked = banking_info["routing_masked"]
@@ -63,7 +71,7 @@ if __name__ == "__main__":
     # Thus, it remains hard-coded. )
     email = "candidate1@onsetto.test"
     pswd = "Password123!"
-    mfa_code = 1234
+    mfa_code = "1234"
 
     #BANKING DETAILS
     routing_num = "021000031"
@@ -71,7 +79,7 @@ if __name__ == "__main__":
 
     #PAYMENT DETAILS
     cardholder_name = "Test User"
-    card_number = "4242424242424241"
+    card_number = "4242424242424242"
     exp_year = 2027
     exp_month = 12
     cvc = "123"
