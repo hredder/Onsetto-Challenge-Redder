@@ -5,8 +5,10 @@
 1. Pull this project from Github onto your local machine
 2. Install uv onto your local machine. See https://docs.astral.sh/uv/getting-started/installation/ for installation steps
 3. Run the command: "uv sync" in your command line
-4. Finally, use the command "uv run main.py" to run the main method
+4. Run the command: "uv run playwright install msedge" to automate the Edge browser (Pre-Installed for Windows)
+5. Finally, use the command "uv run main.py" to run the main method
 
+***If your computer doesn't have Microsoft Edge, the code can be easily switched to run on chromium/webkit in browser_automation.py
 ## How to run the two parts:
 
 To run part 1 of this challenge, go to main.py and uncomment the challenge_part_1() function call in the main method, then run
