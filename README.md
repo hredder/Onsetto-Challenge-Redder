@@ -8,7 +8,9 @@
 4. Run the command: "uv run playwright install msedge" to automate the Edge browser (Pre-Installed for Windows)
 5. Finally, use the command "uv run main.py" to run the main method
 
-***If your computer doesn't have Microsoft Edge, the code can be easily switched to run on chromium/webkit in browser_automation.py
+***If your computer doesn't have Microsoft Edge, the code can be easily switched to run on chrome or some other
+browser in main.py. See: https://playwright.dev/python/docs/browsers for an explanation.
+
 ## How to run the two parts:
 
 To run part 1 of this challenge, go to main.py and uncomment the challenge_part_1() function call in the main method, then run
